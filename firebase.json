@@ -1,0 +1,23 @@
+{
+  "hosting": {
+    "public": "./",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ]
+  },
+  "auth": {
+    "providers": {
+      "emailPassword": true,
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "KhataPro",
+        "supportEmail": "thakkardarshan1708@gmail.com",
+        "authorizedRedirectUris": [
+          "https://khata-pro-app-39f8.firebaseapp.com/__/auth/handler",
+          "https://khata-pro-app-39f8.web.app/__/auth/handler"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports & Analytics - KhataPro</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#1e1b4b',
+              950: '#090d16',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#f8fafc] text-[#0f172a] dark:bg-brand-950 dark:text-slate-200 min-h-screen flex flex-col md:flex-row">
+
+  <!-- Desktop App Sidebar -->
+  <aside id="app-sidebar" class="hidden md:flex flex-col sidebar w-64 bg-white dark:bg-slate-900 border-r border-slate-200/60 dark:border-slate-800/80 p-4 h-screen sticky top-0 no-print">
+    <div class="flex items-center gap-3 px-2 py-3 border-b border-slate-100 dark:border-slate-800/60">
+      <div class="h-9 w-9 rounded-xl overflow-hidden shadow-md"><img src="logo.png" alt="KhataPro Logo" class="h-full w-full object-cover"></div>
+      <div class="sidebar-header-text flex flex-col">
+        <span class="text-sm font-bold tracking-tight bg-gradient-to-r from-brand-500 to-violet-500 bg-clip-text text-transparent">KhataPro</span>
+        <span class="text-[9px] text-slate-400 font-semibold uppercase tracking-wider">Business Manager</span>
+      </div>
+    </div>
+
+    <div class="sidebar-header-text mt-4 p-3 bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-200/50 dark:border-slate-800/40 flex items-center gap-3">
+      <div class="h-8 w-8 rounded-lg bg-indigo-500/10 text-brand-500 flex items-center justify-center font-bold text-sm"><i class="fa-solid fa-store"></i></div>
+      <div class="overflow-hidden">
+        <h4 class="text-xs font-bold text-slate-800 dark:text-slate-200 truncate dynamic-shop-name">Kirana Store</h4>
+        <p class="text-[10px] text-slate-400 truncate dynamic-shop-mobile">+91 9876543210</p>
+      </div>
+    </div>
+
+    <nav class="flex-grow mt-6 flex flex-col gap-1.5">
+      <a href="dashboard.html" class="sidebar-link flex items-center gap-3.5 px-3 py-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-950 font-semibold text-xs transition-colors">
+        <i class="fa-solid fa-chart-pie text-sm w-5 text-center"></i>
+        <span class="sidebar-text">Dashboard</span>
+      </a>
+      <a href="customers.html" class="sidebar-link flex items-center gap-3.5 px-3 py-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-950 font-semibold text-xs transition-colors">
+        <i class="fa-solid fa-user-group text-sm w-5 text-center"></i>
+        <span class="sidebar-text">Customers</span>
+      </a>
+      <a href="transactions.html" class="sidebar-link flex items-center gap-3.5 px-3 py-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-950 font-semibold text-xs transition-colors">
+        <i class="fa-solid fa-receipt text-sm w-5 text-center"></i>
+        <span class="sidebar-text">Add Entry</span>
+      </a>
+      <a href="reports.html" class="sidebar-link active flex items-center gap-3.5 px-3 py-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-950 font-semibold text-xs transition-colors">
+        <i class="fa-solid fa-chart-line text-sm w-5 text-center"></i>
+        <span class="sidebar-text">Reports</span>
+      </a>
+      <a href="invoice.html" class="sidebar-link flex items-center gap-3.5 px-3 py-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-950 font-semibold text-xs transition-colors">
+        <i class="fa-solid fa-file-invoice text-sm w-5 text-center"></i>
+        <span class="sidebar-text">Invoices</span>
+      </a>
+      <a href="reminders.html" class="sidebar-link flex items-center gap-3.5 px-3 py-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-950 font-semibold text-xs transition-colors">
+        <i class="fa-solid fa-bell text-sm w-5 text-center"></i>
+        <span class="sidebar-text">Reminders</span>
+      </a>
+      <a href="profile.html" class="sidebar-link flex items-center gap-3.5 px-3 py-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-950 font-semibold text-xs transition-colors">
+        <i class="fa-solid fa-circle-user text-sm w-5 text-center"></i>
+        <span class="sidebar-text">User Profile</span>
+      </a>
+      <a href="settings.html" class="sidebar-link flex items-center gap-3.5 px-3 py-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-950 font-semibold text-xs transition-colors">
+        <i class="fa-solid fa-sliders text-sm w-5 text-center"></i>
+        <span class="sidebar-text">Settings</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-header-text border-t border-slate-100 dark:border-slate-800/60 pt-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="h-8 w-8 rounded-full bg-cover bg-center bg-slate-200 dynamic-user-avatar"></div>
+        <div>
+          <h4 class="text-xs font-bold text-slate-850 dark:text-slate-250 truncate w-32">Rajesh Sharma</h4>
+          <span class="text-[9px] text-emerald-500 font-bold">Premium User</span>
+        </div>
+      </div>
+      <button class="logout-trigger text-slate-400 hover:text-rose-500 p-2 transition-colors"><i class="fa-solid fa-power-off text-sm"></i></button>
+    </div>
+  </aside>
+
+  <!-- Mobile Drawer Menu -->
+  <div id="mobile-drawer" class="fixed inset-0 z-50 flex hidden">
+    <div class="drawer-overlay opacity-0" id="close-mobile-drawer"></div>
+    <div class="drawer-content w-72 bg-white dark:bg-slate-950 h-full p-6 flex flex-col justify-between" style="transform: translateX(-100%)">
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-900 pb-4">
+          <div class="flex items-center gap-2">
+            <span class="h-7 w-7 rounded-lg overflow-hidden flex items-center justify-center"><img src="logo.png" alt="KhataPro Logo" class="h-full w-full object-cover"></span>
+            <span class="text-sm font-extrabold text-slate-900 dark:text-white">KhataPro Menu</span>
+          </div>
+          <button class="text-slate-400 hover:text-slate-600" onclick="document.getElementById('close-mobile-drawer').click()"><i class="fa-solid fa-xmark text-sm"></i></button>
+        </div>
+        <nav class="flex flex-col gap-2">
+          <a href="dashboard.html" class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900 text-xs font-bold"><i class="fa-solid fa-chart-pie text-sm"></i> Dashboard</a>
+          <a href="customers.html" class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900 text-xs font-bold"><i class="fa-solid fa-user-group text-sm"></i> Customers</a>
+          <a href="transactions.html" class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900 text-xs font-bold"><i class="fa-solid fa-receipt text-sm"></i> Add Entry</a>
+          <a href="reports.html" class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900 text-xs font-bold"><i class="fa-solid fa-chart-line text-sm"></i> Reports</a>
+          <a href="invoice.html" class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900 text-xs font-bold"><i class="fa-solid fa-file-invoice text-sm"></i> Invoices</a>
+          <a href="reminders.html" class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900 text-xs font-bold"><i class="fa-solid fa-bell text-sm"></i> Reminders</a>
+          <a href="profile.html" class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900 text-xs font-bold"><i class="fa-solid fa-circle-user text-sm"></i> User Profile</a>
+          <a href="settings.html" class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900 text-xs font-bold"><i class="fa-solid fa-sliders text-sm"></i> Settings</a>
+        </nav>
+      </div>
+      
+      <button class="logout-trigger w-full py-3 bg-rose-500/10 text-rose-500 font-bold text-xs rounded-xl flex items-center justify-center gap-2"><i class="fa-solid fa-power-off"></i> Sign Out</button>
+    </div>
+  </div>
+
+  <!-- Main Wrapper -->
+  <div class="main-wrapper flex-grow min-h-screen pb-20 md:pb-6">
+    <!-- Header -->
+    <header class="sticky top-0 z-30 w-full glass-panel border-b border-slate-200/50 dark:border-white/5 bg-white/70 dark:bg-brand-950/70 backdrop-blur-md px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between no-print">
+      <div class="flex items-center gap-3">
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-xl text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <h2 class="text-sm font-bold text-slate-800 dark:text-slate-200">Reports Console</h2>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <!-- Theme Toggle -->
+        <button class="theme-toggle-btn h-10 w-10 rounded-full border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-950 transition-colors flex items-center justify-center">
+          <i class="fa-solid fa-moon dark:hidden text-xs"></i>
+          <i class="fa-solid fa-sun hidden dark:block text-xs"></i>
+        </button>
+        <a href="profile.html" class="h-10 w-10 rounded-full bg-cover bg-center bg-slate-200 border border-slate-200 dark:border-slate-800 dynamic-user-avatar"></a>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow p-4 sm:p-6 lg:p-8 flex flex-col gap-6 animate-slide-up">
+      
+      <!-- Exports & Print Section -->
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 no-print">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">Business Financial Statements</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Visualize monthly summaries and export transaction registers.</p>
+        </div>
+        <div class="flex gap-2">
+          <!-- Excel Export Simulated -->
+          <button onclick="handleExcelExport()" class="px-4 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 transition-colors shadow-md shadow-emerald-500/10">
+            <i class="fa-solid fa-file-excel"></i>
+            <span>Export Excel</span>
+          </button>
+          <!-- PDF Export -->
+          <button onclick="window.print()" class="px-4 py-2.5 bg-rose-500 hover:bg-rose-600 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 transition-colors shadow-md shadow-rose-500/10">
+            <i class="fa-solid fa-file-pdf"></i>
+            <span>Print Report</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI statistics panels -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Card 1: Total Sales -->
+        <div class="glass-card p-5 rounded-2xl border border-slate-200/50 dark:border-slate-800/40 shadow-sm flex flex-col justify-between">
+          <span class="text-[10px] uppercase tracking-wider font-bold text-slate-400">Total Sales (Invoiced)</span>
+          <div class="mt-2 flex flex-col">
+            <span class="text-xl font-extrabold text-slate-800 dark:text-slate-100" id="rep-total-sales">₹ 0.00</span>
+            <span class="text-[9px] text-emerald-500 font-bold mt-1"><i class="fa-solid fa-arrow-trend-up"></i> +12% vs last month</span>
+          </div>
+        </div>
+
+        <!-- Card 2: Total Profit -->
+        <div class="glass-card p-5 rounded-2xl border border-slate-200/50 dark:border-slate-800/40 shadow-sm flex flex-col justify-between">
+          <span class="text-[10px] uppercase tracking-wider font-bold text-slate-400">Net Profit</span>
+          <div class="mt-2 flex flex-col">
+            <span class="text-xl font-extrabold text-emerald-500" id="rep-total-profit">₹ 0.00</span>
+            <span class="text-[9px] text-slate-400 mt-1">Cashbook receipts minus expenses</span>
+          </div>
+        </div>
+
+        <!-- Card 3: Total Expenses -->
+        <div class="glass-card p-5 rounded-2xl border border-slate-200/50 dark:border-slate-800/40 shadow-sm flex flex-col justify-between">
+          <span class="text-[10px] uppercase tracking-wider font-bold text-slate-400">Shop Expenses</span>
+          <div class="mt-2 flex flex-col">
+            <span class="text-xl font-extrabold text-rose-500" id="rep-total-expenses">₹ 0.00</span>
+            <span class="text-[9px] text-slate-400 mt-1">Cash payments & bills paid</span>
+          </div>
+        </div>
+
+        <!-- Card 4: Outstanding Amount -->
+        <div class="glass-card p-5 rounded-2xl border border-slate-200/50 dark:border-slate-800/40 shadow-sm flex flex-col justify-between">
+          <span class="text-[10px] uppercase tracking-wider font-bold text-slate-400">Outstanding Udhaar</span>
+          <div class="mt-2 flex flex-col">
+            <span class="text-xl font-extrabold text-amber-500" id="rep-outstanding">₹ 0.00</span>
+            <span class="text-[9px] text-slate-400 mt-1">Pending customer collections</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Chart 1: Daily Revenue line graph -->
+        <div class="glass-card p-6 rounded-2xl border border-slate-200/50 dark:border-slate-800/40 shadow-sm flex flex-col gap-4 col-span-1 lg:col-span-2">
+          <h4 class="text-xs font-bold text-slate-800 dark:text-slate-250 border-b border-slate-100 dark:border-slate-800/50 pb-3">Daily Ledger Collections Timeline</h4>
+          <div class="h-64 relative w-full flex items-center justify-center">
+            <canvas id="rep-chart-line" class="w-full h-full"></canvas>
+          </div>
+        </div>
+
+        <!-- Chart 2: Category breakdown pie chart -->
+        <div class="glass-card p-6 rounded-2xl border border-slate-200/50 dark:border-slate-800/40 shadow-sm flex flex-col gap-4">
+          <h4 class="text-xs font-bold text-slate-800 dark:text-slate-250 border-b border-slate-100 dark:border-slate-800/50 pb-3">Spendings & Payments Breakdown</h4>
+          <div class="h-64 relative w-full flex items-center justify-center">
+            <canvas id="rep-chart-pie" class="w-full h-full"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Historical Tables Panel (Daily, Weekly, Monthly filters) -->
+      <div class="glass-card p-6 rounded-2xl border border-slate-200/50 dark:border-slate-800/40 shadow-sm flex flex-col gap-5">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800/50 pb-4">
+          <h4 class="text-xs font-bold text-slate-800 dark:text-slate-250">Statements Log</h4>
+          
+          <div class="flex gap-2">
+            <button onclick="setReportsPeriod('daily')" id="period-daily" class="rep-period-btn px-4 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-150 transition-colors">Daily</button>
+            <button onclick="setReportsPeriod('weekly')" id="period-weekly" class="rep-period-btn px-4 py-1.5 rounded-lg text-xs font-bold text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 transition-colors">Weekly</button>
+            <button onclick="setReportsPeriod('monthly')" id="period-monthly" class="rep-period-btn px-4 py-1.5 rounded-lg text-xs font-bold text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 transition-colors">Monthly</button>
+          </div>
+        </div>
+
+        <!-- Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50/50 dark:bg-slate-900/30 text-[10px] uppercase font-bold text-slate-400 border-b border-slate-100 dark:border-slate-800/50">
+                <th class="px-4 py-3">Date</th>
+                <th class="px-4 py-3">Reference / Customer</th>
+                <th class="px-4 py-3">Type</th>
+                <th class="px-4 py-3 hidden sm:table-cell">Notes</th>
+                <th class="px-4 py-3 hidden md:table-cell">Payment Method</th>
+                <th class="px-4 py-3 text-right">Amount</th>
+              </tr>
+            </thead>
+            <tbody id="reports-table-body" class="divide-y divide-slate-100 dark:divide-slate-850 text-xs font-semibold">
+              <!-- Dynamic Rows populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Mobile App style Bottom Nav Bar -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200/50 dark:border-slate-800/60 mobile-nav px-4 flex justify-between items-center no-print">
+    <a href="dashboard.html" class="mobile-link flex flex-col items-center justify-center gap-1 w-14 text-slate-400 hover:text-brand-500 transition-colors">
+      <i class="fa-solid fa-chart-pie text-lg"></i>
+      <span class="text-[9px] font-bold uppercase tracking-wider">Home</span>
+    </a>
+    <a href="customers.html" class="mobile-link flex flex-col items-center justify-center gap-1 w-14 text-slate-400 hover:text-brand-500 transition-colors">
+      <i class="fa-solid fa-user-group text-lg"></i>
+      <span class="text-[9px] font-bold uppercase tracking-wider">Clients</span>
+    </a>
+    <a href="transactions.html" class="floating-btn h-12 w-12 rounded-full bg-gradient-to-tr from-brand-500 to-indigo-600 flex items-center justify-center text-white text-xl">
+      <i class="fa-solid fa-plus"></i>
+    </a>
+    <a href="reports.html" class="mobile-link active flex flex-col items-center justify-center gap-1 w-14 text-slate-400 hover:text-brand-500 transition-colors">
+      <i class="fa-solid fa-chart-line text-lg"></i>
+      <span class="text-[9px] font-bold uppercase tracking-wider">Reports</span>
+    </a>
+    <a href="profile.html" class="mobile-link flex flex-col items-center justify-center gap-1 w-14 text-slate-400 hover:text-brand-500 transition-colors">
+      <i class="fa-solid fa-circle-user text-lg"></i>
+      <span class="text-[9px] font-bold uppercase tracking-wider">Profile</span>
+    </a>
+  </nav>
+
+  <!-- Core Scripts -->
+  <script src="js/dummy-data.js"></script>
+  <script src="js/navigation.js"></script>
+  <!-- Chart.js Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // Local script to manage simulated excel backups
+    function handleExcelExport() {
+      showToast("Compiling xlsx worksheet...", "info");
+      setTimeout(() => {
+        // Mock download triggers
+        const data = KhataDB.load();
+        const csvRows = [
+          ["Date", "Reference Name", "Type", "Notes", "Payment Method", "Amount"]
+        ];
+        
+        // Add customer tx
+        data.transactions.forEach(tx => {
+          csvRows.push([
+            new Date(tx.date).toLocaleDateString(),
+            tx.customerName,
+            tx.type === 'gave' ? 'GAVE' : 'GOT',
+            tx.notes,
+            tx.method,
+            tx.amount
+          ]);
+        });
+        
+        // Add cashbook tx
+        data.cashbook.forEach(cb => {
+          csvRows.push([
+            new Date(cb.date).toLocaleDateString(),
+            "Pure Cash Counter",
+            cb.type === 'in' ? 'CASH IN' : 'CASH OUT',
+            cb.notes,
+            "Cash",
+            cb.amount
+          ]);
+        });
+        
+        let csvContent = "data:text/csv;charset=utf-8," + csvRows.map(e => e.join(",")).join("\n");
+        const encodedUri = encodeURI(csvContent);
+        const link = document.createElement("a");
+        link.setAttribute("href", encodedUri);
+        link.setAttribute("download", `KhataPro_Report_${new Date().toISOString().split('T')[0]}.csv`);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast("Report spreadsheet downloaded!", "success");
+      }, 1000);
+    }
+  </script>
+  <script src="js/ai-chat.js"></script>
+</body>
+</html>
+
